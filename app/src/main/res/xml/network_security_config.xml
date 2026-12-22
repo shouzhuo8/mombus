@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bus interface is plain HTTP. Everything else, the configuration server included, stays HTTPS-only.
+     Put the host name of the interface you use in place of the one below (see README, "Configuration"). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">your-bus-interface.example.com</domain>
+    </domain-config>
+</network-security-config>

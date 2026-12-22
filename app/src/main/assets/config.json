@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "configUrl": "https://your-server.example.com/assets/mombus-config.json",
+  "apiUrl": "http://your-bus-interface.example.com/path/to/realTimeBusData",
+  "appId": "YOUR_OWN_APP_ID",
+  "minVolumePercent": 0.7,
+  "eta": {
+    "speedKmh": 16,
+    "layoverMinutes": 6,
+    "offRouteMeters": 300,
+    "lookAheadMinutes": 120
+  },
+  "lines": [
+    {
+      "id": "102",
+      "cityId": "YOUR_CITY_ID",
+      "name": "102",
+      "loop": true,
+      "directions": [
+        {
+          "key": "yuanhe",
+          "name": "袁河",
+          "emoji": "🌊",
+          "color": "#1565C0",
+          "apiDirection": "0",
+          "orders": [1, 25],
+          "defaultStop": 9,
+          "iconUrl": ""
+        },
+        {
+          "key": "kaiguang",
+          "name": "凯光",
+          "emoji": "🎡",
+          "color": "#2E7D32",
+          "apiDirection": "0",
+          "orders": [26, 49],
+          "defaultStop": 41,
+          "iconUrl": ""
+        }
+      ]
+    }
+  ]
+}
