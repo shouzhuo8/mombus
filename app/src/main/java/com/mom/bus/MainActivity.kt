@@ -27,6 +27,7 @@ import com.mom.bus.core.LineConfig
 import com.mom.bus.core.Route
 import com.mom.bus.core.Schedule
 import com.mom.bus.core.Stop
+import com.mom.bus.core.StopChoice
 import com.mom.bus.data.ConfigStore
 import com.mom.bus.data.HttpBusSource
 import com.mom.bus.location.Locator
@@ -350,24 +351,16 @@ class MainActivity : Activity() {
         )
     }
 
-    /**
-     * The stop of this direction closest to the phone.
-     *
-     * Without a usable position, because there is none, or it is too rough, or it lies far from the
-     * line as one from another town does, the stop is the one the direction names as its default:
-     * 长林路口 for route 102. The distance to the stop is only told for a real position.
-     */
-    private fun pickStop(route: Route, direction: Direction, location: Location?): Pair<Stop, Int?> {
-        val range = direction.firstOrder..direction.lastOrder
-        if (location != null && location.accuracy <= MAX_LOCATION_ERROR_METERS) {
-            val nearest = route.nearestStop(location.latitude, location.longitude, range)
-            if (nearest != null && nearest.second <= MAX_STOP_DISTANCE_METERS) {
-                return nearest.first to nearest.second.roundToInt()
-            }
+    /** The stop of this direction to board at; see [StopChoice.pick] for how it is chosen. */
+    private fun pickStop(route: Route, direction: Direction, location: Location?): Pair<Stop, Int?> =
+        try {
+            StopChoice.pick(
+                route, direction,
+                location?.latitude, location?.longitude, location?.accuracy?.toDouble(),
+            )
+        } catch (noStop: StopChoice.NoStop) {
+            throw NoPositionException()
         }
-        val stop = if (direction.defaultStop in range) route.stop(direction.defaultStop) else null
-        return Pair(stop ?: throw NoPositionException(), null)
-    }
 
     // ---- result ----------------------------------------------------------------
 
@@ -562,7 +555,5 @@ class MainActivity : Activity() {
         const val POSITION_GRACE_MS = 3_000L
         const val REFRESH_POSITION_TIMEOUT_MS = 3_000L
         const val REFRESH_MS = 25_000L
-        const val MAX_LOCATION_ERROR_METERS = 800f
-        const val MAX_STOP_DISTANCE_METERS = 2_000.0
     }
 }
